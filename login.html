@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập / Đăng ký - Ớt Đỏ Nướng</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS bổ sung riêng cho trang login */
+        body { font-family: sans-serif; background-color: #fdfaf4; margin: 0; }
+        nav { background-color: #a61c1c; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        nav .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.2rem; }
+        nav .logo-img { height: 40px; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+        nav ul li a { color: white; text-decoration: none; }
+
+        /* Bố cục chính cho form */
+        #authContainer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        /* Tabs Đăng nhập/Đăng ký */
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            background: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            transition: 0.3s;
+        }
+        .tab-btn:hover { color: #b22222; }
+        .tab-btn.active {
+            background: white;
+            color: #b22222;
+            border-bottom: 2px solid #b22222;
+        }
+
+        /* Form styling */
+        .auth-form {
+            display: none;
+            padding: 2rem;
+        }
+        .auth-form.active { display: block; }
+        .input-group { margin-bottom: 1.2rem; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333; }
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* Quan trọng để input không bị tràn */
+        }
+
+        /* Xử lý ẩn/hiện mật khẩu */
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper input { flex: 1; padding-right: 40px; }
+        .toggle-password { position: absolute; right: 12px; cursor: pointer; background: transparent; border: none; font-size: 1.2rem; color: #999; padding: 0;}
+        .toggle-password:hover { color: #b22222; }
+
+        .auth-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: #b22222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .auth-submit:hover { background-color: #8b1a1a; }
+        .auth-note { text-align: center; margin-top: 1.5rem; color: #666; font-size: 0.9rem; }
+        .auth-note a { color: #b22222; text-decoration: none; font-weight: bold; }
+
+        /* Notification */
+        .notification {
+            position: fixed; top: 20px; right: 20px;
+            padding: 1rem 2rem; border-radius: 8px; color: white;
+            font-weight: bold; z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease-out;
+        }
+        .notification.success { background-color: #2ecc71; }
+        .notification.error { background-color: #e74c3c; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+        /* Trang thông tin tài khoản */
+        .account-box { text-align: center; padding: 2rem; }
+        .account-box .avatar {
+            font-size: 4rem;
+            background: #b22222;
+            color: white;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+        }
+        .account-box .user-name { font-size: 1.5rem; font-weight: bold; color: #b22222; }
+        .account-box .btn-group {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .account-box .btn-group .btn-account {
+            padding: 0.8rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-account.switch { background-color: #e67e22; color: white; }
+        .btn-account.switch:hover { background-color: #d35400; }
+        .btn-account.logout { background-color: #b22222; color: white; }
+        .btn-account.logout:hover { background-color: #8b1a1a; }
+        .btn-account.back { background-color: #2c3e50; color: white; }
+        .btn-account.back:hover { background-color: #1a252f; }
+
+            .logo-link {
+    text-decoration: none !important; /* Xóa bỏ gạch chân */
+    color: #ffffff !important;        /* Ép chữ quay về màu trắng */
+}
+    </style>
+</head>
+<body>
+    <nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div id="authContainer"></div>
+
+    <script>
+        // ====== HÀM TIỆN ÍCH ======
+        function getCurrentUser() {
+            const data = localStorage.getItem('currentUser');
+            return data ? JSON.parse(data) : null;
+        }
+
+        function setCurrentUser(user) {
+            localStorage.setItem('currentUser', JSON.stringify(user));
+        }
+
+        function clearCurrentUser() {
+            localStorage.removeItem('currentUser');
+        }
+
+        function showNotification(msg, type = 'success') {
+            const div = document.createElement('div');
+            div.className = `notification ${type}`;
+            div.innerText = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function initSampleAccounts() {
+            const users = getUsers();
+            const samples = [
+                { email: 'huy412802@gmail.com', password: 'NHH', name: 'Huy Nguyễn', phone: '0909123456' },
+                { email: 'voyenxd75@gmail.com', password: 'voyenxd75@1413', name: 'Võ Yến', phone: '0909988776' }
+            ];
+            let updated = false;
+            for (const acc of samples) {
+                if (!users.find(u => u.email === acc.email)) {
+                    users.push(acc);
+                    updated = true;
+                }
+            }
+            if (updated) saveUsers(users);
+        }
+        initSampleAccounts();
+
+        // ====== RENDER THEO MODE ======
+        const params = new URLSearchParams(window.location.search);
+        const mode = params.get('mode') || 'login'; // 'login' hoặc 'account'
+        const container = document.getElementById('authContainer'); // <-- Bây giờ container này đã tồn tại
+
+        function renderLoginPage() {
+            if(!container) return; // Bảo vệ nếu không tìm thấy container
+            container.innerHTML = `
+                <div class="auth-box">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" id="tab-login" onclick="showTab('login')">ĐĂNG NHẬP</button>
+                        <button class="tab-btn" id="tab-register" onclick="showTab('register')">ĐĂNG KÝ</button>
+                    </div>
+                    <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                        <div class="input-group"><label>📧 Email</label><input type="text" id="loginEmail" placeholder="example@email.com" required></div>
+                        <div class="input-group"><label>🔒 Mật khẩu</label><div class="password-wrapper"><input type="password" id="loginPassword" placeholder="••••••••" required><button type="button" class="toggle-password" data-target="loginPassword">👁️</button></div></div>
+                        <button type="submit" class="auth-submit">Đăng nhập</button>
+                        <p class="auth-note">Chưa có tài khoản? <a href="#" onclick="showTab('register')">Đăng ký ngay</a></p>
+                    </form>
+                    <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                        <div class="input-group"><label>📧 Email</label><input type="email" id="regEmail" placeholder="example@email.com" required></div>
+                        <div class="input-group"><label>📱 Số điện thoại</label><input type="tel" id="regPhone" placeholder="0909 888 123" required></div>
+                        <div class="input-group"><label>🔒 Mật khẩu</label><div class="password-wrapper"><input type="password" id="regPassword" placeholder="••••••••" required><button type="button" class="toggle-password" data-target="regPassword">👁️</button></div></div>
+                        <button type="submit" class="auth-submit">Đăng ký</button>
+                        <p class="auth-note">Đã có tài khoản? <a href="#" onclick="showTab('login')">Đăng nhập</a></p>
+                    </form>
+                </div>
+            `;
+            // Gắn sự kiện toggle password
+            document.querySelectorAll('.toggle-password').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const input = document.getElementById(this.dataset.target);
+                    if (input) {
+                        const type = input.type === 'password' ? 'text' : 'password';
+                        input.type = type;
+                        this.textContent = type === 'password' ? '👁️' : '🙈';
+                    }
+                });
+            });
+            // Mặc định hiển thị tab login, nếu có tham số tab=register thì chuyển
+            const tabParam = new URLSearchParams(window.location.search).get('tab');
+            if (tabParam === 'register') showTab('register');
+        }
+
+        function renderAccountPage(user) {
+            if(!container) return;
+            const name = user.name || user.email;
+            container.innerHTML = `
+                <div class="auth-box">
+                    <div class="account-box">
+                        <div class="avatar">👤</div>
+                        <div class="user-name">${name}</div>
+                        <div style="color:#666; margin-top:0.5rem;">${user.email}</div>
+                        <div class="btn-group">
+                            <button class="btn-account switch" onclick="switchAccount()">🔄 Đăng nhập tài khoản khác</button>
+                            <button class="btn-account logout" onclick="confirmLogout()">🚪 Đăng xuất</button>
+                            <a href="menu.html" class="btn-account back">⬅ Đến trang thực đơn</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ====== XỬ LÝ CHUYỂN ĐỔI TABS ======
+        function showTab(tabName) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            if (tabName === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                tabLogin.classList.remove('active');
+                tabRegister.classList.add('active');
+            }
+        }
+
+        // Xử lý đăng nhập
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                // Lưu user hiện tại
+                setCurrentUser({ name: user.name, email: user.email, phone: user.phone });
+                showNotification('✅ Đăng nhập thành công!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'menu.html';
+                }, 1000);
+            } else {
+                showNotification('❌ Sai email hoặc mật khẩu!', 'error');
+            }
+        }
+
+        // Xử lý đăng ký
+        function handleRegister(e) {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            if (password.length < 6) {
+                showNotification('❌ Mật khẩu phải có ít nhất 6 ký tự!', 'error');
+                return;
+            }
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                showNotification('❌ Email đã tồn tại!', 'error');
+                return;
+            }
+            // Lấy tên từ email (phần trước dấu @)
+            const name = email.split('@')[0];
+            users.push({ name, email, phone, password });
+            saveUsers(users);
+            showNotification('✅ Đăng ký thành công! Hãy đăng nhập.', 'success');
+            // Tự động chuyển sang tab login
+            setTimeout(() => {
+                showTab('login');
+                document.getElementById('loginEmail').value = email;
+            }, 1500);
+        }
+
+        // ====== CHỨC NĂNG TÀI KHOẢN ======
+        function switchAccount() {
+            clearCurrentUser();
+            window.location.href = 'login.html?tab=login';
+        }
+
+        function confirmLogout() {
+            if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                clearCurrentUser();
+                showNotification('✅ Đã đăng xuất!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 500);
+            }
+        }
+
+        // ====== RENDER TRANG BAN ĐẦU ======
+        const user = getCurrentUser();
+        // Nếu mode là account và đã đăng nhập -> hiển thị trang tài khoản
+        if (mode === 'account' && user) {
+            renderAccountPage(user);
+        } else {
+            // Ngược lại, hiển thị form đăng nhập/đăng ký
+            renderLoginPage();
+        }
+
+        // Cập nhật số lượng giỏ hàng
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        // Cập nhật link auth trên navbar (chính trang này)
+        const authLink = document.getElementById('authLinkLogin');
+        if (user) {
+            // Lấy từ cuối cùng của tên để hiển thị
+            const nameArray = user.name.split(' ');
+            const displayName = nameArray[nameArray.length - 1];
+            authLink.innerHTML = `👤 ${displayName}`;
+            authLink.href = 'login.html?mode=account';
+        } else {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

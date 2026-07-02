@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Đồ Nướng - Ớt Đỏ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <h2>Thực Đơn Nướng Tại Ớt Đỏ</h2>
+        <div class="menu-grid">
+            <a href="danhsach.html?category=thit" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen thit.jpg" alt="Thịt xiên nướng" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">thịt</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=haisan" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen hai san.jpeg" alt="Răng mực xiên nướng" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">hải sản</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=raucu" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen rau cu.jpg" alt="Tôm xiên nướng" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">rau củ</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=douong" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen nuoc ngot.jpg" alt="Gà xiên nướng" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">đồ uống</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=trangmieng" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen trang mieng.jpg" alt="Bò xiên nướng" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">tráng miệng</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=lau" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen lau.png" alt="Ba Chỉ Bò Cuộn Nấm Kim" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">lẩu</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=combomini" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen combo 2 nguoi.jpg" alt="Combo Nướng Mini (1-2 Người)" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">🍱 Combo Nướng Mini (1-2 Người)</span></div>
+                </div>
+            </a>
+            <a href="danhsach.html?category=combolon" class="item-link">
+                <div class="item">
+                    <div class="item-img-wrapper"><img src="menu/menu-nen/hinh nen combo 4 nguoi.jpg" alt="Combo Nướng Là Phê (4-6 Người)" class="item-img"></div>
+                    <div class="item-info"><span class="price">Danh Sách</span><span class="item-name">🔥 Combo Nướng Là Phê (4-6 Người)</span></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div id="footer-shared"></div>
+    <script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+</script>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        const currentUser = localStorage.getItem('currentUser');
+        const authLink = document.getElementById('authLinkMenu');
+        if (currentUser && authLink) {
+            const user = JSON.parse(currentUser);
+            authLink.innerHTML = `👤 ${user.name.split(' ').pop()}`;
+            authLink.href = 'login.html?mode=account';
+        } else if (authLink) {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

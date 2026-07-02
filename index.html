@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ớt Đỏ - Đồ Nướng Phong Cách Hàn Quốc</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== NỀN ĐEN CHÍNH ===== */
+        .dark-main {
+            background-color: #1a1a1a;
+            padding: 3rem 2rem;
+            color: #f5f5f5;
+        }
+        .dark-main .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* ===== CỘT TRÁI ===== */
+        .col-left .section-title {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 1.5rem 0 0.8rem 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.6rem;
+        }
+        .col-left .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .col-left .intro-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .col-left .category-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem 2.5rem;
+        }
+        .col-left .category-list li a {
+            display: block;
+            padding: 0.3rem 0;
+            color: #aaa;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #222;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .col-left .category-list li a:hover {
+            color: #ffd700;
+        }
+
+        .col-left .tags-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+        .col-left .tags-group .tag {
+            background: #262626;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .col-left .tags-group .tag:hover {
+            background: #ffd700;
+            color: #1a1a1a;
+        }
+
+        /* ===== CỘT PHẢI & SLIDER CHUYỂN ĐỔI ẢNH ===== */
+        .col-right .section-title {
+            color: #ffd700;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 0 0 0.8rem 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.6rem;
+        }
+
+        .product-slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .slide-item {
+            min-width: 100%;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            padding: 1.2rem 1rem;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slide-info .slide-name {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: #ffd700;
+        }
+
+        .slide-info .slide-price {
+            background: #a61c1c;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffd700;
+            border: none;
+            padding: 0.8rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .slider-btn:hover {
+            background: rgba(166, 28, 28, 0.8);
+        }
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        .col-right .hotline-box {
+            background: #a61c1c;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #fff;
+        }
+        .col-right .hotline-box .number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 0.3rem 0;
+        }
+        .col-right .hotline-box .ship-info {
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .col-right .payment-logos {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .col-right .payment-logos .logo-text {
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== KHU VỰC ĐỘI NGŨ SÁNG LẬP ===== */
+        .founders-section {
+            background-color: #141414; 
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .founders-section .title {
+            color: #ffd700;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+        }
+        .founders-container {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .founder-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 220px;
+            background: #222222;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); 
+            transition: all 0.3s ease;
+        }
+        .founder-card:hover {
+            transform: translateY(-8px);
+            background: #2a2a2a;
+            border-color: #b22222;
+            box-shadow: 0 12px 24px rgba(178, 34, 34, 0.25); 
+        }
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #b22222;
+            object-fit: cover;
+            margin-bottom: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        .founder-card:hover .founder-avatar {
+            transform: scale(1.05);
+        }
+        .founder-name {
+            color: #f5f5f5;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+        .founder-role {
+            color: #aaa;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-dark {
+            background-color: #0d0d0d;
+            color: #ffd700;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .footer-dark p {
+            margin: 0;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .dark-main .wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .col-left .category-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .col-left .category-list {
+                grid-template-columns: 1fr;
+            }
+            .product-slider-container {
+                margin-bottom: 1rem;
+            }
+            .founders-container {
+                gap: 2rem;
+            }
+        }
+
+        .logo-link {
+    text-decoration: none !important; /* Xóa bỏ gạch chân */
+    color: #ffffff !important;        /* Ép chữ quay về màu trắng */
+}
+    </style>
+</head>
+<body>
+    <nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <section class="hero">
+        <h1>Món Nướng – Đậm Vị Hàn Quốc</h1>
+        <p>Than hoa, thịt tươi, sốt đặc biệt – hương vị khó quên</p>
+        <a href="menu.html" class="btn">Xem Menu Ngay</a>
+    </section>
+
+    <div class="dark-main">
+        <div class="wrapper">
+
+            <div class="col-left">
+                <div class="section-title">📢 GIỚI THIỆU</div>
+                <p class="intro-text">
+                    Bạn thèm đồ nướng nhưng ngại ra ngoài? Chúng tôi mang đến dịch vụ 
+                    <strong style="color:#ffd700;">ship đồ nướng tại nhà</strong> tiện lợi, nhanh chóng. 
+                    Nguyên liệu tươi ngon, ướp vị đậm đà, set nướng đầy đủ từ thịt, rau củ đến nước sốt. 
+                    Gọi ngay để thưởng thức bữa nướng thơm ngon tại nhà cùng gia đình và bạn bè!
+                </p>
+
+                <div class="section-title">📂 DANH MỤC SẢN PHẨM</div>
+                <ul class="category-list">
+                    <li><a href="danhsach.html?category=thit">Danh Sách Thịt</a></li>
+                    <li><a href="danhsach.html?category=haisan">Danh Sách Hải Sản</a></li>
+                    <li><a href="danhsach.html?category=raucu">Danh Sách Rau Củ</a></li>
+                    <li><a href="danhsach.html?category=douong">Danh Sách Đồ Uống</a></li>
+                    <li><a href="danhsach.html?category=trangmieng">Danh Sách Tráng Miệng</a></li>
+                    <li><a href="danhsach.html?category=lau">Danh Sách Lẩu</a></li>
+                </ul>
+
+                <div class="section-title">🏷️ TAGS NỔI BẬT</div>
+                <div class="tags-group">
+                    <a href="danhsach.html?category=thit" class="tag">#Thịt_Nướng</a>
+                    <a href="danhsach.html?category=haisan" class="tag">#Hải_Sản</a>
+                    <a href="danhsach.html?category=combomini" class="tag">#Combo_Mini</a>
+                    <a href="danhsach.html?category=combolon" class="tag">#Combo_Là_Phê</a>
+                    <a href="danhsach.html?category=lau" class="tag">#Lẩu_Hotpot</a>
+                </div>
+            </div>
+
+            <div class="col-right">
+                <div class="section-title">🛍️ SẢN PHẨM NỔI BẬT</div>
+                
+                <div class="product-slider-container">
+                    <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+                    <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+                    
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slide-item">
+                            <a href="danhsach.html?category=thit">
+                                <img src="menu/menu-trong/ba chi bo nam kim cham.jpg" alt="Ba Chỉ Bò Cuộn Nấm Kim">
+                                <div class="slide-info">
+                                    <span class="slide-name">Ba Chỉ Bò Cuộn Nấm Kim</span>
+                                    <span class="slide-price">80,000đ</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="slide-item">
+                            <a href="danhsach.html?category=combomini">
+                                <img src="menu/menu-trong/combo bo.jpg" alt="Combo Nướng Mini">
+                                <div class="slide-info">
+                                    <span class="slide-name">Combo Nướng Mini (1-2 Người)</span>
+                                    <span class="slide-price">259,000đ</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="slide-item">
+                            <a href="danhsach.html?category=combolon">
+                                <img src="menu/menu-trong/combo hai san.jpg" alt="Combo Hải Sản">
+                                <div class="slide-info">
+                                    <span class="slide-name">Combo Nướng Là Phê (4-6 Người)</span>
+                                    <span class="slide-price">699,000đ</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotline-box">
+                    <div>📞 HOTLINE</div>
+                    <div class="number">0898879669</div>
+                    <div class="ship-info">🚚 MIỄN PHÍ SHIP BÁN KÍNH 4KM</div>
+                </div>
+
+                <div class="payment-logos">
+                    <span class="logo-text">💳 VISA</span>
+                    <span class="logo-text">💰 PayPal</span>
+                    <span class="logo-text">⚡ stripe</span>
+                    <span class="logo-text">🎫 ZERO COUPON</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="founders-section">
+        <div class="title">👥 ĐỘI NGŨ SÁNG LẬP</div>
+        <div class="founders-container">
+            <div class="founder-card">
+                <img src="/menu/menu-nen/bo trung.jpg" alt="Ngô Hùng Nghĩa" class="founder-avatar">
+                <div class="founder-name">Ngô Hùng Nghĩa</div>
+                <div class="founder-role">CEO / Founder</div>
+            </div>
+            <div class="founder-card">
+                <img src="/menu/menu-nen/bo my.jpg" alt="Nguyễn Thị Mỹ Linh" class="founder-avatar">
+                <div class="founder-name">Nguyễn Thị Mỹ Linh</div>
+                <div class="founder-role">Bếp Trưởng / Co-Founder</div>
+            </div>
+            <div class="founder-card">
+                <img src="/menu/menu-nen/bo thuy si.jpg" alt="Nguyễn Huy Hoàng" class="founder-avatar">
+                <div class="founder-name">Nguyễn Huy Hoàng</div>
+                <div class="founder-role">Quản Lý / Co-Founder</div>
+            </div>
+        </div>
+    </section>
+
+   <div id="footer-shared"></div>
+
+<script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+</script>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        const currentUser = localStorage.getItem('currentUser');
+        const authLink = document.getElementById('authLinkIndex');
+        if (currentUser && authLink) {
+            const user = JSON.parse(currentUser);
+            authLink.innerHTML = `👤 ${user.name.split(' ').pop()}`;
+            authLink.href = 'login.html?mode=account';
+        } else if (authLink) {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+
+        /* ===== LOGIC HOẠT ĐỘNG CỦA SLIDER CHUYỂN ẢNH ===== */
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide-item');
+        const totalSlides = slides.length;
+        const track = document.getElementById('sliderTrack');
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalSlides) {
+                currentIndex = 0;
+            } else if (currentIndex < 0) {
+                currentIndex = totalSlides - 1;
+            }
+            updateSlider();
+        }
+
+        // Tự động lướt sau mỗi 3 giây
+        let autoSlideInterval = setInterval(() => {
+            moveSlide(1);
+        }, 3000);
+
+        // Dừng lướt khi hover chuột vào slider
+        const sliderContainer = document.querySelector('.product-slider-container');
+        if (sliderContainer) {
+            sliderContainer.addEventListener('mouseenter', () => {
+                clearInterval(autoSlideInterval);
+            });
+            sliderContainer.addEventListener('mouseleave', () => {
+                autoSlideInterval = setInterval(() => {
+                    moveSlide(1);
+                }, 3000);
+            });
+        }
+    </script>
+</body>
+</html>

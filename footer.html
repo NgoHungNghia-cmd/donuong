@@ -1,0 +1,220 @@
+<style>
+    /* ===== CSS CHÍNH CHO FOOTER HIỆN ĐẠI ===== */
+    .footer-advanced {
+        background-color: #0d0d0d;
+        color: #ccc;
+        padding: 4rem 2rem 1.5rem 2rem;
+        border-top: 3px solid #a61c1c;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    .footer-brand .logo-footer {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.2rem;
+    }
+    .footer-brand .logo-footer img {
+        height: 45px;
+        object-fit: contain;
+    }
+    .footer-brand .logo-footer span {
+        color: #ffd700;
+        font-size: 1.4rem;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    }
+    .footer-brand .brand-desc {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        color: #aaa;
+    }
+    .footer-brand .social-links {
+        display: flex;
+        gap: 0.8rem;
+    }
+    .footer-brand .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: #222;
+        color: #ffd700;
+        border-radius: 50%;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: 0.3s;
+    }
+    .footer-brand .social-links a:hover {
+        background: #a61c1c;
+        color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .footer-title {
+        color: #ffd700;
+        font-size: 1.15rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .footer-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: #a61c1c;
+    }
+
+    .footer-contact-list {
+        list-style: none;
+        padding: 0;
+    }
+    .footer-contact-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    .footer-contact-list li .icon {
+        color: #ffd700;
+        min-width: 20px;
+    }
+    .footer-contact-list li a {
+        color: #ccc;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+    .footer-contact-list li a:hover {
+        color: #ffd700;
+    }
+
+    .footer-map .map-box {
+        width: 100%;
+        height: 180px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #333;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .footer-map .map-box iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 3rem auto 0 auto;
+        padding-top: 1.5rem;
+        border-top: 1px solid #222;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    .footer-bottom a {
+        color: #666;
+        text-decoration: none;
+        margin-left: 1rem;
+        transition: 0.2s;
+    }
+    .footer-bottom a:hover {
+        color: #ffd700;
+    }
+
+    /* Đảm bảo responsive hiển thị đẹp trên điện thoại */
+    @media (max-width: 992px) {
+        .footer-container { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .footer-map { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+        .footer-advanced { padding: 3rem 1rem 1.5rem 1rem; }
+        .footer-container { grid-template-columns: 1fr; gap: 2rem; }
+        .footer-map { grid-column: span 1; }
+        .footer-bottom { flex-direction: column; text-align: center; }
+        .footer-bottom a { margin: 0 0.5rem; }
+    }
+</style>
+
+<footer class="footer-advanced">
+    <div class="footer-container">
+        
+        <div class="footer-brand">
+            <div class="logo-footer">
+                <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng">
+                <span>🔥 Ớt Đỏ Nướng</span>
+            </div>
+            <p class="brand-desc">
+                Hệ thống ship đồ nướng Hàn Quốc tại nhà số 1. Mang trọn hương vị than hoa rực hồng, nguyên liệu tươi sạch và nước sốt độc quyền đến bàn ăn của bạn.
+            </p>
+            <div class="social-links">
+                <a href="#" title="Facebook">🌐</a>
+                <a href="#" title="TikTok">🎵</a>
+                <a href="#" title="Instagram">📸</a>
+                <a href="#" title="Youtube">📺</a>
+            </div>
+        </div>
+
+        <div class="footer-contact">
+            <div class="footer-title">Liên Hệ Đặt Bàn</div>
+            <ul class="footer-contact-list">
+                <li>
+                    <span class="icon">📍</span>
+                    <span>Cơ sở 1: 123 Đường Trần Hưng Đạo, Quận 1, TP. Hồ Chí Minh</span>
+                </li>
+                <li>
+                    <span class="icon">📞</span>
+                    <span>Hotline: <a href="tel:0898879669" style="color: #ffd700; font-weight: bold;">0898 879 669</a></span>
+                </li>
+                <li>
+                    <span class="icon">✉️</span>
+                    <span>Email: <a href="mailto:contact@otdonuong.com">contact@otdonuong.com</a></span>
+                </li>
+                <li>
+                    <span class="icon">⏰</span>
+                    <span>Giờ mở cửa: 10:00 AM - 11:00 PM (Cả tuần)</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-map">
+            <div class="footer-title">Vị Trí Cửa Hàng</div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.831332635167!2d106.73750307480681!3d10.900419889255996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d83c1116183d%3A0xfa754495eeb43247!2zVHLGsOG7nW5nIFRydW5nIEPhuqVwIEPDtG5nIE5naGnhu4dwIELDrG5oIETGsMahbmc!5e0!3m2!1svi!2s!4v1782956826960!5m2!1svi!2s"
+                 width="300" height="150" style="border:0;" allowfullscreen=""
+                  loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Ớt Đỏ Nướng – Thơm lừng mỗi bữa ăn. All rights reserved.</p>
+        <div>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản dịch vụ</a>
+        </div>
+    </div>
+</footer>

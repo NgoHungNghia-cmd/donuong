@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng - Ớt Đỏ Nướng</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Khung Layout bám đáy chống giật màn hình */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fdf7f2;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding-bottom: 3rem;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            min-height: 120px;
+        }
+        .cart-table { width: 100%; border-collapse: collapse; }
+        .cart-table th, .cart-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #f0e0d0; vertical-align: middle; }
+        .cart-table th { background-color: #b22222; color: white; }
+        
+        .cart-product-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cart-product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .quantity-control { display: flex; gap: 0.5rem; align-items: center; }
+        .quantity-control button { background-color: #e67e22; color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+        .quantity-control button:hover { background-color: #b22222; }
+        
+        .quantity-input {
+            width: 45px;
+            height: 28px;
+            text-align: center;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-weight: bold;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .remove-btn { background-color: #e74c3c; color: white; border: none; padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer; }
+        .cart-total { text-align: right; margin-top: 2rem; font-size: 1.5rem; font-weight: bold; color: #b22222; }
+        .checkout-btn { background-color: #27ae60; color: white; padding: 0.8rem 2rem; border: none; border-radius: 40px; cursor: pointer; margin-top: 1rem; font-weight: bold;}
+        .empty-cart { text-align: center; padding: 1.5rem 1rem; font-size: 1.2rem; color: #666; }
+        
+        .back-link { 
+            display: inline-block; 
+            color: white; 
+            background-color: #e67e22;
+            padding: 0.6rem 1.8rem;
+            border-radius: 25px;
+            text-decoration: none; 
+            font-weight: bold; 
+            margin-top: 1rem;
+            transition: 0.2s;
+        }
+        .back-link:hover { background-color: #b22222; }
+        
+        /* Bảng thông báo lưu ý đặt hàng phía dưới */
+        .cart-notice-section {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .notice-box {
+            background: #fff9f3;
+            border-left: 5px solid #b22222;
+            padding: 1.2rem;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .notice-box h4 { margin: 0 0 0.6rem 0; color: #b22222; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .notice-box ul { margin: 0; padding-left: 1.2rem; color: #666; font-size: 0.9rem; line-height: 1.6; }
+
+        /* Khối chính sách khi giỏ trống */
+        .cart-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        .feature-item {
+            background: #fff3e6;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px dashed #e67e22;
+        }
+        .feature-item h4 { margin: 0.5rem 0 0.2rem 0; color: #b22222; }
+        .feature-item p { margin: 0; font-size: 0.9rem; color: #555; }
+
+        /* ĐÃ SỬA: HIỂN THỊ Ở BÊN PHẢI (RIGHT: 20PX) */
+        .toast-notification {
+            position: fixed;
+            top: 15px;
+            right: 20px; /* Chuyển từ left sang right để đẩy sang bên phải */
+            background-color: #27ae60;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            z-index: 999999 !important; 
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="toastNotification" class="toast-notification">
+        <span id="toastIcon" class="toast-icon">✅</span>
+        <span id="toastMessage">Đã cập nhật thành công!</span>
+    </div>
+
+  <nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div class="main-content">
+        <div class="cart-container" id="cartContainer"></div>
+
+        <div class="cart-notice-section">
+            <div class="notice-box">
+                <h4>💡 Lưu ý nhỏ khi đặt món tại Ớt Đỏ Nướng:</h4>
+                <ul>
+                    <li>Quán mở cửa giao hàng hỏa tốc từ <strong>10:00 sáng đến 23:00 đêm</strong> hàng ngày.</li>
+                    <li>Đơn hàng sẽ được nhân viên gọi điện xác nhận trong vòng 3-5 phút sau khi bạn hoàn tất đặt hàng.</li>
+                    <li>Nếu bạn có mã giảm giá hoặc yêu cầu đặc biệt (ví dụ: ít cay, nhiều sốt), vui lòng điền ở bước thanh toán tiếp theo.</li>
+                    <li>Mọi thắc mắc cần hỗ trợ gấp, vui lòng liên hệ ngay hotline: <strong>1900 xxxx</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-shared"></div>
+    <script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+    </script>
+
+    <script>
+        // Hàm kích hoạt Toast thông báo
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            if (type === 'error') {
+                toast.style.backgroundColor = '#e74c3c'; // Màu đỏ khi lỗi/chưa đăng nhập
+                toastIcon.innerText = '❌';
+            } else {
+                toast.style.backgroundColor = '#27ae60'; // Màu xanh lá khi thành công
+                toastIcon.innerText = '✅';
+            }
+            
+            toastMsg.innerText = message;
+            toast.classList.add('show');
+            
+            // Tự động ẩn sau 2.5 giây
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const container = document.getElementById('cartContainer');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <span style="font-size: 3.5rem;">🛒</span>
+                        <p style="margin: 1rem 0 0.5rem 0; font-weight: bold; color: #333;">Giỏ hàng của bạn đang trống!</p>
+                        <p style="font-size: 0.95rem; margin: 0; color: #888;">Hãy chọn ngay những món nướng thơm ngon từ Ớt Đỏ để lấp đầy chiếc bụng đói nhé.</p>
+                        <a href="menu.html" class="back-link">Đến Menu Chọn Món ngay</a>
+                        
+                        <div class="cart-features">
+                            <div class="feature-item">
+                                <span>🚀</span>
+                                <h4>Giao hàng siêu tốc</h4>
+                                <p>Ship nhanh hỏa tốc trong vòng 30-45 phút</p>
+                            </div>
+                            <div class="feature-item">
+                                <span>🔥</span>
+                                <h4>Đảm bảo nóng hổi</h4>
+                                <p>Sử dụng túi giữ nhiệt chuyên dụng khi ship</p>
+                            </div>
+                            <div class="feature-item">
+                                <span>🎁</span>
+                                <h4>Ưu đãi thành viên</h4>
+                                <p>Đăng nhập tích điểm đổi mã giảm giá</p>
+                            </div>
+                        </div>
+                    </div>`;
+                updateCartCount();
+                return;
+            }
+            
+            let total = 0;
+            let html = `<h2>🛒 Giỏ hàng của bạn</h2><table class="cart-table"><thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr></thead><tbody>`;
+            
+            cart.forEach((item, idx) => {
+                const price = typeof item.price === 'string' 
+                    ? parseInt(item.price.replace(/[^0-9]/g, '')) 
+                    : parseInt(item.price || 0);
+
+                const itemTotal = price * item.quantity;
+                total += itemTotal;
+                
+                const imgSrc = item.image ? item.image : 'menu/default.png';
+                
+                const displayPrice = typeof item.price === 'number' 
+                    ? item.price.toLocaleString('vi-VN') + '₫' 
+                    : item.price;
+
+                html += `<tr>
+                            <td>
+                                <div class="cart-product-cell">
+                                    <img src="${imgSrc}" alt="${item.name}" class="cart-product-img" onerror="this.src='menu/default.png'">
+                                    <span class="cart-item-name"><strong>${item.name}</strong></span>
+                                </div>
+                            </td>
+                            <td>${displayPrice}</td>
+                            <td>
+                                <div class="quantity-control">
+                                    <button onclick="updateQty(${idx}, -1)">-</button>
+                                    <input type="number" class="quantity-input" value="${item.quantity}" 
+                                           onkeydown="checkEnterKey(event)"
+                                           onblur="changeQtyInput(${idx}, this.value)">
+                                    <button onclick="updateQty(${idx}, 1)">+</button>
+                                </div>
+                            </td>
+                            <td>${itemTotal.toLocaleString('vi-VN')}₫</td>
+                            <td><button class="remove-btn" onclick="removeItem(${idx})">Xóa</button></td>
+                         </tr>`;
+            });
+            
+            html += `</tbody></table><div class="cart-total">Tổng cộng: ${total.toLocaleString('vi-VN')}₫</div><button class="checkout-btn" onclick="checkout()">📦 Thanh toán</button><br><a href="menu.html" style="display: inline-block; margin-top: 1rem; color: #e67e22; text-decoration: none; font-weight:bold;">← Thêm món khác</a>`;
+            container.innerHTML = html;
+            updateCartCount();
+        }
+
+        function checkEnterKey(event) {
+            if (event.key === "Enter") {
+                event.target.blur();
+            }
+        }
+
+        function changeQtyInput(idx, val) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart[idx]) {
+                let newQty = parseInt(val);
+                
+                if (isNaN(newQty) || newQty <= 0) {
+                    const confirmRemove = confirm(`Bạn có muốn xóa món "${cart[idx].name}" ra khỏi giỏ hàng không?`);
+                    if (confirmRemove) {
+                        const name = cart[idx].name;
+                        cart.splice(idx, 1);
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        renderCart();
+                        showToast(`Đã xóa "${name}" khỏi giỏ hàng!`);
+                        return;
+                    } else {
+                        cart[idx].quantity = 1;
+                    }
+                } else {
+                    cart[idx].quantity = newQty;
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+                showToast(`Đã cập nhật số lượng món ăn!`);
+            }
+        }
+
+        function updateQty(idx, delta) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart[idx]) {
+                cart[idx].quantity += delta;
+                if (cart[idx].quantity <= 0) {
+                    const name = cart[idx].name;
+                    cart.splice(idx, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                    showToast(`Đã xóa "${name}" khỏi giỏ hàng!`);
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                    showToast(`Đã cập nhật số lượng món ăn!`);
+                }
+            }
+        }
+
+        function removeItem(idx) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart[idx]) {
+                const name = cart[idx].name;
+                cart.splice(idx, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+                showToast(`Đã xóa "${name}" khỏi giỏ hàng!`);
+            }
+        }
+
+        function checkout() {
+            if (localStorage.getItem('currentUser')) {
+                showToast('Cảm ơn bạn đã đặt hàng! Chúng tôi sẽ liên hệ sớm.', 'success');
+                setTimeout(() => {
+                    localStorage.removeItem('cart');
+                    renderCart();
+                }, 2000);
+            } else {
+                showToast('Vui lòng đăng nhập để thanh toán.', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+
+        function updateAuthLink() {
+            const currentUser = localStorage.getItem('currentUser');
+            const authLink = document.getElementById('authLinkCart');
+            if (currentUser && authLink) {
+                const user = JSON.parse(currentUser);
+                const nameParts = user.name.match(/\S+/g);
+                const lastName = nameParts ? nameParts[nameParts.length - 1] : user.name;
+                
+                authLink.innerHTML = `👤 ${lastName}`;
+                authLink.href = 'login.html?mode=account';
+            } else if (authLink) {
+                authLink.innerHTML = '🔐 Đăng nhập';
+                authLink.href = 'login.html';
+            }
+        }
+
+        renderCart();
+        updateAuthLink();
+    </script>
+</body>
+</html>

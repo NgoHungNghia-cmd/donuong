@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - Ớt Đỏ Nướng</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div class="product-detail">
+        <div class="product-container">
+            <div class="product-header">
+                <span class="breadcrumb">TRANG CHỦ / <span id="productCategory">DANH MỤC</span></span>
+                <h1 id="productName">Tên sản phẩm</h1>
+                
+                <div class="product-image-wrapper">
+                    <img id="productImg" src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Ảnh sản phẩm" class="detail-product-img" style="max-width: 300px; display: block; margin: 15px auto; border-radius: 8px; height: auto;">
+                </div>
+
+                <a href="#" id="backToCategoryBtn" class="btn-back">⬅ Quay lại danh sách</a>
+            </div>
+            <div class="product-price-section">
+                <div class="price-tag" id="productPrice">₫0</div>
+                <button class="add-to-cart" onclick="checkLoginAndAddToCart()">🛒 THÊM VÀO GIỎ HÀNG</button>
+            </div>
+            <div class="product-meta">
+                <span>Danh mục: <span id="productCategoryMeta">--</span></span>
+                <a href="#" onclick="shareByEmail()" class="share-email">📧 Gửi email cho bạn bè</a>
+            </div>
+            <div class="product-description">
+                <h3>Thành phần:</h3>
+                <ul id="productIngredients">
+                    <li>Thông tin chi tiết đang được cập nhật...</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2>🔐 Yêu cầu đăng nhập</h2>
+            </div>
+            <div class="modal-body">
+                <p>⚠️ Bạn cần <strong>đăng nhập hoặc đăng ký</strong> để mua hàng!</p>
+                <div class="modal-buttons">
+                    <a href="login.html" class="modal-login-btn">Đăng nhập ngay</a>
+                    <a href="login.html?tab=register" class="modal-register-btn">Đăng ký tài khoản</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-shared"></div>
+   <script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+</script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const productName = params.get('name') ? params.get('name').trim() : "";
+        const productPriceParam = params.get('price') ? parseInt(params.get('price')) : null;
+        const categoryFromURL = params.get('category') || 'thit';
+
+        // 2. THÊM ĐƯỜNG DẪN ẢNH (image) CHO CÁC MÓN TRONG DATABASE DƯỚI ĐÂY
+        // Bạn thay tên file ảnh thật (ví dụ: 'images/bo-xien.jpg') vào chỗ mình ví dụ nhé!
+     const productData = {
+    // ---- THỊT ----
+    'thịt xiên nướng vị truyền thống': { slug: 'thit', category: 'Món Xiên', categoryMeta: 'Món Xiên Nướng', price: 45000, ingredients: ['Thịt heo nạc dăm', 'Gia vị truyền thống'], image: 'menu/menu-trong/thit nuong.jpg' },
+    'thịt bò sốt nấm và kim chi hàn quốc': { slug: 'thit', category: 'Món Thịt', categoryMeta: 'Món Thịt Nướng', price: 250000, ingredients: ['Thịt bò Mỹ', 'Nấm kim châm', 'Kim chi'], image: 'menu/menu-trong/thit bo sot nam va kim chi han quoc.jpg' },
+    'bò xiên nướng sốt tiêu đen': { slug: 'thit', category: 'Món Xiên', categoryMeta: 'Món Xiên Bò', price: 50000, ingredients: ['Thịt thăn bò Mỹ', 'Sốt tiêu đen', 'Ớt chuông'], image: 'menu/menu-trong/bo xien nuong.jpg' },
+    'gà xiên nướng mật ong': { slug: 'thit', category: 'Món Xiên', categoryMeta: 'Món Xiên Gia Cầm', price: 40000, ingredients: ['Thịt đùi gà phi lê', 'Sốt mật ong rừng'], image: 'menu/menu-trong/ga xien nuong.jpg' },
+    'ba chỉ bò cuộn nấm kim châm': { slug: 'thit', category: 'Món Đặc Biệt', categoryMeta: 'Món Nướng Đặc Biệt', price: 89000, ingredients: ['Ba chỉ bò Mỹ', 'Nấm kim châm', 'Sốt BBQ'], image: 'menu/menu-trong/ba chi bo nam kim cham.jpg' },
+    'sườn sụn nướng muối ớt cay nồng': { slug: 'thit', category: 'Món Thịt', categoryMeta: 'Sườn Sụn Nướng', price: 65000, ingredients: ['Sườn sụn heo', 'Muối ớt cay nồng'], image: 'menu/menu-rong/xuon nuong.jpg' },
+    'ba chỉ heo sốt mật ong rừng': { slug: 'thit', category: 'Món Thịt', categoryMeta: 'Ba Chỉ Heo', price: 55000, ingredients: ['Ba chỉ heo tươi', 'Mật ong nguyên chất'], image: 'menu/menu-trong/ba chi heo sot mat ong.jpg' },
+    'dồi sụn nướng thơm giòn': { slug: 'thit', category: 'Món Thịt', categoryMeta: 'Dồi Sụn', price: 45000, ingredients: ['Dồi sụn non', 'Rau thơm', 'Sốt chấm'], image: 'menu/menu-trong/doi sun nuong.jpg' },
+
+    // ---- HẢI SẢN ----
+    'răng mực xiên nướng sốt sa tế': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Xiên Hải Sản', price: 55000, ingredients: ['Răng mực tươi', 'Sốt sa tế cay', 'Mè rang'], image: 'menu/menu-trong/rau muc nuong.jpg' },
+    'tôm xiên nướng muối ớt': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Xiên Hải Sản', price: 50000, ingredients: ['Tôm sú tươi', 'Muối ớt', 'Bơ thực vật'], image: 'menu/menu-trong/tom xieng nuong muoi ot.jpg' },
+    'mực ống nướng sốt cay cay': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Mực Nướng', price: 120000, ingredients: ['Mực ống nguyên con tươi', 'Sốt ớt cay đặc chế', 'Rau răm'], image: 'menu/menu-trong/muc ong nuong sate.jpg' },
+    'bạch tuộc nướng sa tế nhật bản': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Bạch Tuộc Nướng', price: 95000, ingredients: ['Bạch tuộc tươi', 'Sốt sa tế cay kiểu Nhật', 'Dưa leo'], image: 'menu/menu-trong/bach tuoc nuong sate nhat ban.jpg' },
+    'hầu nướng mỡ hành béo ngậy': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Hàu Nướng', price: 35000, ingredients: ['Hàu sữa tươi', 'Mỡ hành', 'Đậu phộng rang', 'Hành phi'], image: 'menu/menu-trong/hau nuong mo hanh.jpg' },
+    'sò điệp nướng phô mai tan chảy': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Sò Điệp Nướng', price: 45000, ingredients: ['Sò điệp', 'Sốt phô mai kéo sợi', 'Mỡ hành'], image: 'menu/menu-trong/so diep nuong pho mai.jpg' },
+    'cá saba nướng giấy bạc thơm phức': { slug: 'haisan', category: 'Hải Sản', categoryMeta: 'Món Cá Nướng', price: 85000, ingredients: ['Cá saba tươi', 'Gia vị ướp tiêu gừng', 'Giấy bạc quấn nướng'], image: 'menu/menu-trong/ca saba nuong giay bac.jpg' },
+    'cá viên xiên nướng sốt mắm tỏi': { slug: 'haisan', category: 'Món Xiên', categoryMeta: 'Món Ăn Vặt', price: 30000, ingredients: ['Cá viên chiên xóc', 'Sốt nước mắm tỏi ớt kẹo', 'Rau răm'], image: 'menu/menu-trong/ca vien chien nuong sot mam toi.jpg' },
+
+    // ---- RAU CỦ ----
+    'đậu bắp nướng sốt chao': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 25000, ingredients: ['Đậu bắp non', 'Sốt chao bông béo'], image: 'menu/menu-trong/dau bat nuong chao.jpg' },
+    'cà tím nướng mỡ hành hành phi': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 30000, ingredients: ['Cà tím trái lớn', 'Mỡ hành phi', 'Đậu phộng'], image: 'menu/menu-trong/ca tim nuong.jpg' },
+    'nấm đùi gà nướng sốt tiêu đen': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 35000, ingredients: ['Nấm đùi gà tươi', 'Sốt tiêu đen', 'Bơ lạt'], image: 'menu/menu-trong/nam dui ga.jpg' },
+    'ngô ngọt nướng bơ pháp': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 20000, ingredients: ['Bắp Mỹ ngọt', 'Bơ Pháp béo ngậy'], image: 'menu/menu-trong/ngo nuong.jpg' },
+    'khoai lang mật nướng mọi': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 20000, ingredients: ['Khoai lang mật Nhật', 'Mật ong quét mặt'], image: 'menu/menu-trong/khoai lang nuong.jpg' },
+    'ớt chuông xiên nướng ngũ sắc': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 25000, ingredients: ['Ớt chuông ba màu', 'Dầu ô liu', 'Gia vị Ý'], image: 'menu/menu-trong/ot chuong nuong.jpg' },
+    'nấm kim châm nướng giấy bạc bơ tỏi': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Rau Củ Nướng', price: 35000, ingredients: ['Nấm kim châm', 'Bơ tỏi thơm', 'Hành lá'], image: 'menu/menu-trong/nam kim cham nuong.jpg' },
+    'combo rau củ thập cẩm nướng': { slug: 'raucu', category: 'Rau Củ', categoryMeta: 'Combo Rau Củ', price: 60000, ingredients: ['Đậu bắp, cà tím, bắp, nấm', 'Sốt chao', 'Mỡ hành'], image: 'menu/menu-trong/rau thap cam.jpg' },
+
+    // ---- ĐỒ UỐNG ----
+    'coca cola mát lạnh (lon)': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Nước Giải Khát', price: 15000, ingredients: ['Coca lon 330ml', 'Đá viên mát lạnh'], image: 'menu/menu-trong/cola.jpg' },
+    'trà chanh sả hạt chia': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Trà Thảo Mộc', price: 20000, ingredients: ['Cốt trà xanh', 'Chanh tươi, sả, hạt chia'], image: 'menu/menu-trong/tra chanh xa.jpg' },
+    'nước khoáng thiên nhiên': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Nước Khoáng', price: 10000, ingredients: ['Nước khoáng đóng chai tinh khiết'], image: 'menu/menu-trong/nuoc khoang thien nhien.jpg' },
+    'bia heineken sảng khoái (lon)': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Bia Lon', price: 25000, ingredients: ['Bia Heineken lon 330ml'], image: 'menu/menu-trong/bia heiniken.jpg' },
+    'trà đào cam sả thanh mát': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Trà Trái Cây', price: 25000, ingredients: ['Trà đào nhãn, cam tươi, sả cây', 'Đá viên'], image: 'menu/menu-trong/tra dao cam sa.jpg' },
+    'nước cam ép nguyên chất': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Nước Ép Trái Cây', price: 30000, ingredients: ['Cam sành ép nguyên chất', 'Đường phèn', 'Đá viên'], image: 'menu/menu-trong/nuoc cam ep.jpg' },
+    'bia tiger bạc (lon)': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Bia Lon', price: 22000, ingredients: ['Bia Tiger Crystal lon 330ml'], image: 'menu/menu-trong/bia tiger.jpg' },
+    'sữa chua nếp cẩm trân châu': { slug: 'douong', category: 'Đồ Uống', categoryMeta: 'Sữa Chua', price: 25000, ingredients: ['Sữa chua lên men, nếp cẩm dẻo ngọt, trân châu'], image: 'menu/menu-trong/sua chua nep cam.jpg' },
+
+    // ---- TRÁNG MIỆNG ----
+    'trái cây đĩa thập cẩm theo mùa': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Đĩa Trái Cây', price: 45000, ingredients: ['Dưa hấu, xoài, thanh long, nho', 'Sữa chua', 'Mật ong'], image: 'menu/menu-trong/trai cay thap cam.jpg' },
+    'rau câu dừa thanh mát': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Rau Câu', price: 25000, ingredients: ['Nước dừa xiêm nguyên chất', 'Bột rau câu dẻo'], image: 'menu/menu-trong/rau cau dua.jpg' },
+    'bánh flan caramen mềm mịn': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Bánh Flan', price: 20000, ingredients: ['Trứng gà tươi, sữa đặc, sốt caramen đắng nhẹ'], image: 'menu/menu-trong/banh flan caramel.jpg' },
+    'chè dưỡng nhan tuyết yến': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Chè', price: 35000, ingredients: ['Tuyết yến, nhựa đào, táo đỏ, kỷ tử, hạt sen'], image: 'menu/menu-trong/che duong nhan.jpg' },
+    'kem dừa sợi béo ngậy': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Kem dừa', price: 30000, ingredients: ['Kem dừa, dừa nạo sợi, dừa khô', 'Đậu phộng', 'Sốt sô cô la'], image: 'menu/menu-trong/kem dua soi.jpg' },
+    'sữa chua phô mai đà lạt': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Sữa Chua', price: 15000, ingredients: ['Sữa tươi, phô mai Đà Lạt béo mịn'], image: 'menu/menu-trong/sua chu pho mai.jpg' },
+    'chè khúc bạch hạnh nhân': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Chè', price: 30000, ingredients: ['Khúc bạch sữa, khúc bạch matcha, vải thiều, hạnh nhân lát'], image: 'menu/menu-trong/che khuc bach.jpg' },
+    'bánh mochi kem lạnh': { slug: 'trangmieng', category: 'Tráng Miệng', categoryMeta: 'Bánh Ngọt', price: 25000, ingredients: ['Vỏ bột nếp dẻo, nhân kem tươi lạnh (Dâu, Xoài, Matcha)'], image: 'menu/menu-trong/banh mochi kem lanh.jpg' },
+
+    // ---- LẨU ----
+    'lẩu thái chua cay (set đôi bạn - 2 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Thái', price: 199000, ingredients: ['Nước lẩu Thái', 'Ba chỉ bò Mỹ', 'Tôm mực', 'Rau mì'], image: 'menu/menu-trong/lau uyen uong.jpg' },
+    'lẩu thái thập cẩm (set hội ngộ - 6 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Gia Đình', price: 499000, ingredients: ['Nước lẩu lớn', 'Khay thịt bò', 'Đĩa hải sản', 'Rau nấm'], image: 'menu/menu-trong/lau 2.jpg' },
+    'lẩu nấm chim tôm thanh ngọt (2 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Nấm', price: 219000, ingredients: ['Nước cốt xương hầm nấm đông cô', 'Thịt chim câu', 'Tôm tươi', 'Rau nấm tổng hợp'], image: 'menu/menu-trong/lau 3.jpg' },
+    'lẩu riêu cua bắp bò sườn sụn (4 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Riêu Cua', price: 359000, ingredients: ['Riêu cua đồng giã tay', 'Bắp bò tươi', 'Sườn sụn heo dòn', 'Đậu hũ chiên', 'Rau sống ăn lẩu'], image: 'menu/menu-trong/lau 4.jpg' },
+    'lẩu ếch măng cay đậm vị (2-3 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Ếch', price: 249000, ingredients: ['Thịt ếch xào săn', 'Măng chua cay nồng', 'Hành lá, tía tô', 'Bún ăn kèm'], image: 'menu/menu-trong/lau 5.jpg' },
+    'lẩu gà ớt hiểm miền tây (4 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Gà', price: 329000, ingredients: ['Thịt gà ta thả vườn', 'Ớt hiểm xanh', 'Nấm tuyết', 'Hành tây, mướp hương'], image: 'menu/menu-trong/lau 6.jpg' },
+    'lẩu bò nhúng giấm thơm nồng (2 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Bò', price: 229000, ingredients: ['Thịt bò Mỹ/Việt thái mỏng', 'Nước dùng giấm gạo và nước dừa', 'Dứa, khế chua, chuối chát', 'Bánh tráng cuốn'], image: 'menu/menu-trong/lau 7.jpg' },
+    'lẩu hải sản chua cay khổng lồ (6 người)': { slug: 'lau', category: 'Lẩu', categoryMeta: 'Lẩu Hải Sản VIP', price: 549000, ingredients: ['Mực ống lớn, tôm sú, ngao mập', 'Cá phi lê', 'Khay nấm rau ăn lẩu khổng lồ', 'Mì tôm'], image: 'menu/menu-trong/lau 8.jpg' },
+
+    // ---- COMBO MINI ----
+    'combo nướng mini 1 (thịt heo & gà)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo 1-2 Người', price: 250000, ingredients: ['Ba chỉ heo', 'Thịt đùi gà mật ong', 'Rau nướng kèm'], image: 'menu/menu-trong/combo heo nuong.jpg' },
+    'combo bò hà khẩu đặc trưng (2 người)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Bò Hà Khẩu', price: 280000, ingredients: ['Thịt bò nướng tảng', 'Nấm kim châm', 'Rau sống'], image: 'menu/menu-trong/combo bo.jpg' },
+    'combo sụn heo nướng đêm phố cổ': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Sụn Heo', price: 230000, ingredients: ['Sườn sụn heo', 'Ba chỉ heo', 'Rau thơm ăn kèm'], image: 'menu/menu-trong/hnh.jpg' },
+    'combo uyên ương ngọt ngào (hẹn hò)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Uyên Ương', price: 299000, ingredients: ['Thịt bò Mỹ', 'Ức gà phi lê', 'Rau củ', 'Sốt Hàn Quốc'], image: 'menu/menu-trong/combo uyen uong ngot ngao.jpg' },
+    'combo độc hành tự tại (1 người ăn)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Độc Hành', price: 135000, ingredients: ['Thịt xiên nướng sa tế', 'Kimbap chiên', 'Kim chi', 'Nước trà chanh giải khát'], image: 'menu/menu-trong/combo doc hanh.jpg' },
+    'combo phố thị lên đèn (2 người)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Phố Thị', price: 265000, ingredients: ['Thịt bò ba chỉ tảng bơ', 'Nọng heo sốt cay', 'Rau nấm panchan kèm'], image: 'menu/menu-trong/combo pho co.jpg' },
+    'combo sụn gà giòn sần sật': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Ăn Vặt', price: 245000, ingredients: ['Sụn gà rang muối/chiên mắm', 'Khoai tây chiên xóc lắc', 'Kimbap cuốn'], image: 'menu/menu-trong/combo sun ga.jpg' },
+    'combo bạn thân tình thâm (2 người)': { slug: 'combomini', category: 'Combo Mini', categoryMeta: 'Combo Bạn Thân', price: 279000, ingredients: ['Tokbokki sốt cay', 'Há cảo chiên giòn', 'Khoai tây bổ múi chiên', 'Dưa chuột dầm'], image: 'menu/menu-trong/combo ban than tinh.jpg' },
+
+    // ---- COMBO LỚN ----
+    'combo nướng là phê (bán chạy)': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Combo 4-6 Người', price: 499000, ingredients: ['Ba chỉ bò Mỹ', 'Sườn heo BBQ', 'Tôm sú', 'Rau củ lớn'], image: 'menu/menu-trong/combo vip.jpg' },
+    'combo đại tiệc thịt nướng ê hề': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Đại Tiệc Thịt', price: 699000, ingredients: ['Thịt bò Mỹ', 'Sườn heo sụn', 'Ba chỉ heo', 'Gà xiên, Rau'], image: 'menu/menu-trong/dai tiec thit nuong.jpg' },
+    'combo hải sản khổng lồ đậm vị biển': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Hải Sản Đại Dương', price: 750000, ingredients: ['Mực ống lớn', 'Răng mực xiên sa té', 'Tôm sú', 'Cá saba'], image: 'menu/menu-trong/combo hai san.jpg' },
+    'combo ớt đỏ đặc biệt vip toàn diện': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'VIP Đặc Biệt', price: 899000, ingredients: ['Bò tảng đặc biệt', 'Sườn sụn khay lớn', 'Tôm, Mực', 'Rau cao cấp'], image: 'menu/menu-trong/combo ot do.jpg' },
+    'combo gia đình sum vầy ấm áp': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Combo Gia Đình', price: 550000, ingredients: ['Gà nướng nguyên con chặt góc', 'Tokbokki phô mai', 'Salad rau củ quả sốt mè', 'Khoai tây chiên'], image: 'menu/menu-trong/combo gia dinh sum vay.jpg' },
+    'combo chiến hữu nhậu thả ga': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Combo Nhậu', price: 620000, ingredients: ['Lòng bò/heo nướng sa tế', 'Bò tảng nướng bản gang', 'Nấm kim châm hành tây', 'Kim chi muối'], image: 'menu/menu-trong/combo chien huu nhau tha ga.jpg' },
+    'combo nướng lẩu kết hợp đủ đầy': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Combo Nướng Lẩu', price: 799000, ingredients: ['Bếp nướng khay thịt ba chỉ trứng viền', 'Nồi lẩu Thái mini nhúng bò viên'], image: 'menu/menu-trong/combo nuong lau ket hop du day.jpg' },
+    'combo cuối tuần bùng nổ vị giác': { slug: 'combolon', category: 'Combo Lớn', categoryMeta: 'Combo Cuối Tuần VIP', price: 850000, ingredients: ['Set nướng lẩu ngập tràn ba chỉ bò', 'Hải sản bạch tuộc tôm sú', 'Rau nấm đa dạng kèm mì gói'], image: 'menu/menu-trong/combo cuoi tuan bung no vi giac.jpg' }
+};
+        const key = productName.toLowerCase();
+        const data = productData[key];
+
+        const nameEl = document.getElementById('productName');
+        const priceEl = document.getElementById('productPrice');
+        const catEl = document.getElementById('productCategory');
+        const catMetaEl = document.getElementById('productCategoryMeta');
+        const ingreUl = document.getElementById('productIngredients');
+        const backBtn = document.getElementById('backToCategoryBtn');
+        
+        // Gọi thẻ ảnh ra để gán src động
+        const imgEl = document.getElementById('productImg');
+
+        nameEl.textContent = productName || "Sản phẩm";
+
+        if (data) {
+            priceEl.textContent = '₫' + data.price.toLocaleString('vi-VN');
+            catEl.textContent = data.category;
+            catMetaEl.textContent = data.categoryMeta;
+            
+            // 3. ĐỔI ẢNH ĐỘNG THEO SẢN PHẨM KHỚP ĐƯỢC
+            if(data.image) {
+                imgEl.src = data.image;
+            }
+
+            ingreUl.innerHTML = '';
+            data.ingredients.forEach(ing => {
+                const li = document.createElement('li');
+                li.textContent = ing;
+                ingreUl.appendChild(li);
+            });
+            backBtn.href = `danhsach.html?category=${data.slug}`;
+        } else {
+            if (productPriceParam !== null) {
+                priceEl.textContent = '₫' + productPriceParam.toLocaleString('vi-VN');
+            } else {
+                priceEl.textContent = '₫0';
+            }
+            catEl.textContent = 'Sản phẩm khác';
+            catMetaEl.textContent = '--';
+            
+            // Ảnh mặc định nếu không tìm thấy món trong database
+            imgEl.src = "Gemini_Generated_Image_quwx5wquwx5wquwx.png"; 
+
+            ingreUl.innerHTML = '<li>Thông tin chi tiết đang được cập nhật...</li>';
+            backBtn.href = `danhsach.html?category=${categoryFromURL}`;
+        }
+
+        function checkLoginAndAddToCart() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                document.getElementById('loginModal').style.display = 'flex';
+            } else {
+                const name = document.getElementById('productName').innerText;
+                const price = document.getElementById('productPrice').innerText;
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const existing = cart.find(item => item.name === name);
+                if (existing) existing.quantity++;
+                else cart.push({ name: name, price: price, quantity: 1 });
+                localStorage.setItem('cart', JSON.stringify(cart));
+                showToast(`✅ Đã thêm ${name} vào giỏ hàng!`);
+                updateCartCount();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'success-toast';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        window.onclick = function(e) {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) modal.style.display = 'none';
+        };
+
+        function shareByEmail() {
+            const subject = encodeURIComponent(`🍢 ${document.getElementById('productName').innerText} - Ớt Đỏ Nướng`);
+            const body = encodeURIComponent(`Món ngon: ${document.getElementById('productName').innerText} - Giá: ${document.getElementById('productPrice').innerText}. Xem chi tiết: ${window.location.href}`);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        const currentUser = localStorage.getItem('currentUser');
+        const authLink = document.getElementById('authLink');
+        if (currentUser && authLink) {
+            const user = JSON.parse(currentUser);
+            authLink.innerHTML = `👤 ${user.name.split(' ').pop()}`;
+            authLink.href = 'login.html?mode=account';
+        } else if (authLink) {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

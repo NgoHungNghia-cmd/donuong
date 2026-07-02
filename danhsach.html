@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Món Ăn - Ớt Đỏ Nướng</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .item-action-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .quantity-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        .quantity-wrapper button {
+            background-color: #b22222;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .quantity-wrapper input {
+            width: 45px;
+            text-align: center;
+            border: 2px solid #f0e0d0;
+            border-radius: 5px;
+            padding: 2px;
+            font-weight: bold;
+        }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-order {
+            flex: 1;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .btn-order:hover {
+            background-color: #b22222;
+        }
+        .btn-detail {
+            flex: 1;
+            background-color: transparent;
+            color: #b22222;
+            border: 2px solid #b22222;
+            padding: 6px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .btn-detail:hover {
+            background-color: #b22222;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <div style="margin-bottom: 15px;">
+            <a href="menu.html" class="btn-back-to-menu">⬅ Xem danh mục khác (Menu chính)</a>
+        </div>
+        <h2 id="categoryTitle" style="margin-top: 10px;">Danh Sách Món Ăn</h2>
+        <div class="menu-grid" id="productsGrid"></div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2>🔐 Yêu cầu đăng nhập</h2>
+            </div>
+            <div class="modal-body">
+                <p>⚠️ Bạn cần <strong>đăng nhập hoặc đăng ký</strong> để mua hàng!</p>
+                <div class="modal-buttons">
+                    <a href="login.html" class="modal-login-btn">Đăng nhập ngay</a>
+                    <a href="login.html?tab=register" class="modal-register-btn">Đăng ký tài khoản</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-shared"></div>
+   <script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+</script>
+
+    <script>
+        const database = {
+    'thit': {
+        title: "Danh Sách Các Món Thịt Nướng",
+        items: [
+            { name: "Thịt xiên nướng vị truyền thống", price: 45000, img: "menu/menu-trong/thit nuong.jpg" },
+            { name: "Thịt bò sốt nấm và kim chi Hàn Quốc", price: 250000, img: "menu/menu-trong/thit bo sot nam va kim chi han quoc.jpg" }, 
+            { name: "Bò xiên nướng sốt tiêu đen", price: 50000, img: "menu/menu-trong/bo xien nuong.jpg" },
+            { name: "Gà xiên nướng mật ong", price: 40000, img: "menu/menu-trong/ga xien nuong.jpg" },
+            { name: "Ba chỉ bò cuộn nấm kim châm", price: 89000, img: "menu/menu-trong/ba chi bo nam kim cham.jpg" },
+            { name: "Sườn sụn nướng muối ớt cay nồng", price: 65000, img: "menu/menu-trong/xuon nuong.jpg" },
+            { name: "Ba chỉ heo sốt mật ong rừng", price: 55000, img: "menu/menu-trong/ba chi heo sot mat ong.jpg" },
+            { name: "Dồi sụn nướng thơm giòn", price: 45000, img: "menu/menu-trong/doi sun nuong.jpg" }
+        ]
+    },
+    'haisan': {
+        title: "Danh Sách Món Hải Sản Đặc Sắc",
+        items: [
+            { name: "Răng mực xiên nướng sốt sa tế", price: 55000, img: "menu/menu-trong/rau muc nuong.jpg" },
+            { name: "Tôm xiên nướng muối ớt", price: 50000, img: "menu/menu-trong/tom xieng nuong muoi ot.jpg" },
+            { name: "Mực ống nướng sốt cay cay", price: 120000, img: "menu/menu-trong/muc ong nuong sate.jpg" },
+            { name: "Bạch tuộc nướng sa tế Nhật Bản", price: 95000, img: "menu/menu-trong/bach tuoc nuong sate nhat ban.jpg" },
+            { name: "Hàu nướng mỡ hành béo ngậy", price: 35000, img: "menu/menu-trong/hau nuong mo hanh.jpg" },
+            { name: "Sò điệp nướng phô mai tan chảy", price: 45000, img: "menu/menu-trong/so diep nuong pho mai.jpg" },
+            { name: "Cá saba nướng giấy bạc thơm phức", price: 85000, img: "menu/menu-trong/ca saba nuong giay bac.jpg" },
+            { name: "Cá viên xiên nướng sốt mắm tỏi", price: 30000, img: "menu/menu-trong/ca vien chien nuong sot mam toi.jpg" }
+        ]
+    },
+    'raucu': {
+        title: "Danh Sách Món Rau Củ Nướng Thanh Mát",
+        items: [
+            { name: "Đậu bắp nướng sốt chao", price: 25000, img: "menu/menu-trong/dau bat nuong chao.jpg" },
+            { name: "Cà tím nướng mỡ hành hành phi", price: 30000, img: "menu/menu-trong/ca tim nuong.jpg" },
+            { name: "Nấm đùi gà nướng sốt tiêu đen", price: 35000, img: "menu/menu-trong/nam dui ga.jpg" },
+            { name: "Ngô ngọt nướng bơ Pháp", price: 20000, img: "menu/menu-trong/ngo nuong.jpg" },
+            { name: "Khoai lang mật nướng mọi", price: 20000, img: "menu/menu-trong/khoai lang nuong.jpg" },
+            { name: "Ớt chuông xiên nướng ngũ sắc", price: 25000, img: "menu/menu-trong/ot chuong nuong.jpg" },
+            { name: "Nấm kim châm nướng giấy bạc bơ tỏi", price: 35000, img: "menu/menu-trong/nam kim cham nuong.jpg" },
+            { name: "Combo rau củ thập cẩm nướng", price: 60000, img: "menu/menu-trong/rau thap cam.jpg" }
+        ]
+    },
+    'douong': {
+        title: "Danh Sách Đồ Uống Giải Nhiệt",
+        items: [
+            { name: "Coca Cola mát lạnh (Lon)", price: 15000, img: "menu/menu-trong/cola.jpg" },
+            { name: "Trà chanh sả hạt chia", price: 20000, img: "menu/menu-trong/tra chanh xa.jpg" },
+            { name: "Nước khoáng thiên nhiên", price: 10000, img: "menu/menu-trong/nuoc khoang thien nhien.jpg" },
+            { name: "Bia Heineken sảng khoái (Lon)", price: 25000, img: "menu/menu-trong/bia heiniken.jpg" },
+            { name: "Trà đào cam sả thanh mát", price: 25000, img: "menu/menu-trong/tra dao cam sa.jpg" },
+            { name: "Nước cam ép nguyên chất", price: 30000, img: "menu/menu-trong/nuoc cam ep.jpg" },
+            { name: "Bia Tiger bạc (Lon)", price: 22000, img: "menu/menu-trong/bia tiger.jpg" },
+            { name: "Sữa chua nếp cẩm trân châu", price: 25000, img: "menu/menu-trong/sua chua nep cam.jpg" }
+        ]
+    },
+    'trangmieng': {
+        title: "Danh Sách Món Tráng Miệng Ngọt Ngào",
+        items: [
+            { name: "Trái cây đĩa thập cẩm theo mùa", price: 45000, img: "menu/menu-trong/trai cay thap cam.jpg" },
+            { name: "Rau câu dừa thanh mát", price: 25000, img: "menu/menu-trong/rau cau dua.jpg" },
+            { name: "Bánh Flan caramen mềm mịn", price: 20000, img: "menu/menu-trong/banh flan caramel.jpg" },
+            { name: "Chè dưỡng nhan tuyết yến", price: 35000, img: "menu/menu-trong/che duong nhan.jpg" },
+            { name: "Kem dừa sợi béo ngậy", price: 30000, img: "menu/menu-trong/kem dua soi.jpg" },
+            { name: "Sữa chua phô mai Đà Lạt", price: 15000, img: "menu/menu-trong/sua chu pho mai.jpg" },
+            { name: "Chè khúc bạch hạnh nhân", price: 30000, img: "menu/menu-trong/che khuc bach.jpg" },
+            { name: "Bánh mochi kem lạnh", price: 25000, img: "menu/menu-trong/banh mochi kem lanh.jpg" }
+        ]
+    },
+    'lau': {
+        title: "Danh Sách Các Món Lẩu Sưởi Ấm",
+        items: [
+            { name: "Lẩu Thái chua cay (Set Đôi Bạn - 2 người)", price: 199000, img: "menu/menu-trong/lau uyen uong.jpg" },
+            { name: "Lẩu Thái thập cẩm (Set Hội Ngộ - 6 người)", price: 499000, img: "menu/menu-trong/lau 2.jpg" },
+            { name: "Lẩu nấm chim tôm thanh ngọt (2 người)", price: 219000, img: "menu/menu-trong/lau 3.jpg" },
+            { name: "Lẩu riêu cua bắp bò sườn sụn (4 người)", price: 359000, img: "menu/menu-trong/lau 4.jpg" },
+            { name: "Lẩu ếch măng cay đậm vị (2-3 người)", price: 249000, img: "menu/menu-trong/lau 5.jpg" },
+            { name: "Lẩu gà ớt hiểm miền Tây (4 người)", price: 329000, img: "menu/menu-trong/lau 6.jpg" },
+            { name: "Lẩu bò nhúng giấm thơm nồng (2 người)", price: 229000, img: "menu/menu-trong/lau 7.jpg" },
+            { name: "Lẩu hải sản chua cay khổng lồ (6 người)", price: 549000, img: "menu/menu-trong/lau 8.jpg" }
+        ]
+    },
+    'combomini': {
+        title: "Combo Nướng Mini (Dành Cho 1-2 Người)",
+        items: [
+            { name: "Combo Nướng Mini 1 (Thịt heo & gà)", price: 250000, img: "menu/menu-trong/combo heo nuong.jpg" },
+            { name: "Combo Bò Hà Khẩu đặc trưng (2 Người)", price: 280000, img: "menu/menu-trong/combo bo.jpg" },
+            { name: "Combo Sụn Heo Nướng Đêm Phố Cổ", price: 230000, img: "menu/menu-trong/hnh.jpg" },
+            { name: "Combo Uyên Ương Ngọt Ngào (Hẹn hò)", price: 299000, img: "menu/menu-trong/combo uyen uong ngot ngao.jpg" },
+            { name: "Combo Độc Hành Tự Tại (1 Người ăn)", price: 135000, img: "menu/menu-trong/combo doc hanh.jpg" },
+            { name: "Combo Phố Thị Lên Đèn (2 Người)", price: 265000, img: "menu/menu-trong/combo pho co.jpg" },
+            { name: "Combo Sụn Gà Giòn Sần Sật", price: 245000, img: "menu/menu-trong/combo sun ga.jpg" },
+            { name: "Combo Bạn Thân Tình Thâm (2 Người)", price: 279000, img: "menu/menu-trong/combo ban than tinh.jpg" }
+        ]
+    },
+    'combolon': {
+        title: "Combo Nướng Là Phê (Dành Cho 4-6 Người)",
+        items: [
+            { name: "Combo Nướng Là Phê (Bán chạy)", price: 499000, img: "menu/menu-trong/combo vip.jpg" },
+            { name: "Combo Đại Tiệc Thịt Nướng Ê Hề", price: 699000, img: "menu/menu-trong/dai tiec thit nuong.jpg" },
+            { name: "Combo Hải Sản Khổng Lồ Đậm Vị Biển", price: 750000, img: "menu/menu-trong/combo hai san.jpg" },
+            { name: "Combo Ớt Đỏ Đặc Biệt VIP Toàn Diện", price: 899000, img: "menu/menu-trong/combo ot do.jpg" },
+            { name: "Combo Gia Đình Sum Vầy Ấm Áp", price: 550000, img: "menu/menu-trong/combo gia dinh sum vay.jpg" },
+            { name: "Combo Chiến Hữu Nhậu Thả Ga", price: 620000, img: "menu/menu-trong/combo chien huu nhau tha ga.jpg" },
+            { name: "Combo Nướng Lẩu Kết Hợp Đủ Đầy", price: 799000, img: "menu/menu-trong/combo nuong lau ket hop du day.jpg" },
+            { name: "Combo Cuối Tuần Bùng Nổ Vị Giác", price: 850000, img: "menu/menu-trong/combo cuoi tuan bung no vi giac.jpg" }
+        ]
+    }
+};
+
+        const params = new URLSearchParams(window.location.search);
+        const categoryKey = params.get('category') || 'thit';
+        const currentData = database[categoryKey] || database['thit'];
+        document.getElementById('categoryTitle').innerText = currentData.title;
+
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = '';
+
+        currentData.items.forEach((product, index) => {
+            const itemHTML = `
+                <div class="item">
+                    <div class="item-img-wrapper">
+                        <img src="${product.img}" alt="${product.name}" class="item-img">
+                    </div>
+                    <div class="item-info">
+                        <span class="item-name">${product.name}</span>
+                        <span class="price">₫${product.price.toLocaleString('vi-VN')}</span>
+                        <div class="item-action-box">
+                            <div class="quantity-wrapper">
+                                <button onclick="changeQty(${index}, -1)">-</button>
+                                <input type="number" id="qty-${index}" value="1" min="1" onchange="validateQty(this)">
+                                <button onclick="changeQty(${index}, 1)">+</button>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn-order" onclick="addToCartFromList('${product.name}', ${product.price}, ${index})">Đặt hàng</button>
+                                <a href="product.html?name=${encodeURIComponent(product.name)}&price=${product.price}&category=${categoryKey}" class="btn-detail">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += itemHTML;
+        });
+
+        function changeQty(index, amount) {
+            const input = document.getElementById(`qty-${index}`);
+            let val = parseInt(input.value) + amount;
+            if (isNaN(val) || val < 1) val = 1;
+            input.value = val;
+        }
+
+        function validateQty(input) {
+            let val = parseInt(input.value);
+            if (isNaN(val) || val < 1) input.value = 1;
+        }
+
+        // Đã cập nhật hàm này để tự động lấy link ảnh dựa vào index của sản phẩm
+        function addToCartFromList(name, price, index) {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                document.getElementById('loginModal').style.display = 'flex';
+            } else {
+                const qty = parseInt(document.getElementById(`qty-${index}`).value);
+                let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const formattedPrice = '₫' + price.toLocaleString('vi-VN');
+                
+                // Lấy đường dẫn ảnh từ database của item hiện tại
+                const productImg = currentData.items[index].img;
+
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.quantity += qty;
+                    // Cập nhật lại ảnh nếu trước đó giỏ hàng chưa lưu thuộc tính image
+                    existing.image = productImg; 
+                } else {
+                    // MỚI: Thêm thuộc tính image vào object lưu trữ
+                    cart.push({ name: name, price: formattedPrice, quantity: qty, image: productImg });
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                showToast(`✅ Đã thêm ${qty} x ${name} vào giỏ hàng!`);
+                updateCartCount();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'success-toast';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        window.onclick = function(e) {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) modal.style.display = 'none';
+        };
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        const currentUser = localStorage.getItem('currentUser');
+        const authLink = document.getElementById('authLinkList');
+        if (currentUser && authLink) {
+            const user = JSON.parse(currentUser);
+            authLink.innerHTML = `👤 ${user.name.split(' ').pop()}`;
+            authLink.href = 'login.html?mode=account';
+        } else if (authLink) {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

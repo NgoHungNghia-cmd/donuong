@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Ớt Đỏ</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <!-- Bọc toàn bộ logo bằng thẻ a để click là về trang chủ -->
+    <a href="index.html" class="logo-link" title="Ấn để quay về trang chủ">
+        <div class="logo">
+            <img src="Gemini_Generated_Image_quwx5wquwx5wquwx.png" alt="Logo Ớt Đỏ Nướng" class="logo-img">
+            <span>🔥 Ớt Đỏ Nướng</span>
+        </div>
+    </a>
+    
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">Giới thiệu</a></li>
+        <li><a href="contact.html">Liên hệ</a></li>
+        <li><a href="cart.html">🛒 Giỏ hàng <span id="cartCount">(0)</span></a></li>
+        <li><a href="login.html" id="authLinkIndex">🔐 Đăng nhập</a></li>
+    </ul>
+</nav>
+
+    <div class="container contact" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+        
+        <h2 style="text-align: center; color: #b32424; font-size: 2.2rem; margin-bottom: 10px;">Liên hệ & Đặt bàn</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 40px;">Hãy để lại thông tin, Ớt Đỏ Nướng sẽ giữ chỗ và chuẩn bị bếp hồng sẵn sàng đón bạn!</p>
+
+        <div class="contact-wrapper" style="display: flex; flex-wrap: wrap; gap: 40px;">
+            
+            <div class="contact-form-section" style="flex: 1.2; min-width: 320px; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #f1f1f1;">
+                <h3 style="color: #333; font-size: 1.4rem; margin-top: 0; margin-bottom: 20px; border-left: 4px solid #b32424; padding-left: 10px;">Đặt bàn nhanh trực tuyến</h3>
+                
+                <form onsubmit="handleContactSubmit(event)">
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #555;">Họ và tên *</label>
+                            <input type="text" required placeholder="Nguyễn Văn A" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #555;">Số điện thoại *</label>
+                            <input type="tel" required placeholder="0909xxxxxx" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #555;">Số lượng khách</label>
+                            <input type="number" min="1" value="2" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #555;">Thời gian đặt</label>
+                            <input type="datetime-local" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; color: #555;">Ghi chú thêm (Ví dụ: Ngồi ngoài trời, tổ chức sinh nhật...)</label>
+                        <textarea rows="3" placeholder="Lời nhắn của bạn đến nhà hàng..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; resize: none;"></textarea>
+                    </div>
+
+                    <button type="submit" style="background: #b32424; color: white; padding: 12px 25px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; transition: 0.3s;">
+                        🔥 GỬI YÊU CẦU ĐẶT BÀN
+                    </button>
+                </form>
+            </div>
+
+            <div class="contact-info-section" style="flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 20px;">
+                
+                <div style="background: #fffffa; padding: 25px; border-radius: 12px; border: 1px solid #eee; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+                    <div style="margin-bottom: 15px; font-size: 1.05rem; color: #333;">
+                        <span style="margin-right: 10px;">📍</span><strong>Địa chỉ:</strong> 123 Nguyễn Văn Linh, Quận 7, TP.HCM
+                    </div>
+                    <div style="margin-bottom: 15px; font-size: 1.05rem; color: #333;">
+                        <span style="margin-right: 10px;">📞</span><strong>Hotline đặt bàn:</strong> <span style="color: #b32424; font-weight: bold;">0909 888 123</span>
+                    </div>
+                    <div style="margin-bottom: 15px; font-size: 1.05rem; color: #333;">
+                        <span style="margin-right: 10px;">📧</span><strong>Email:</strong> otdo@nuong.com
+                    </div>
+                    <div style="font-size: 1.05rem; color: #333;">
+                        <span style="margin-right: 10px;">⏰</span><strong>Giờ mở cửa:</strong> 16:00 – 23:00 (Tất cả các ngày)
+                    </div>
+                </div>
+
+                <div class="contact-map" style="flex: 1; min-height: 200px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid #eee; position: relative;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3917.831332635167!2d106.73750307480681!3d10.900419889255996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d83c1116183d%3A0xfa754495eeb43247!2zVHLGsOG7nW5nIFRydW5nIEPhuqVwIEPDtG5nIE5naGnhu4dwIELDrG5oIETGsMahbmc!5e0!3m2!1svi!2s!4v1782956826960!5m2!1svi!2s" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="custom-alert" style="
+        display: none; 
+        position: fixed; 
+        top: 25px; 
+        right: 25px; 
+        background-color: #2e7d32; 
+        color: white; 
+        padding: 18px 24px; 
+        border-radius: 10px; 
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2); 
+        z-index: 10000; 
+        font-family: Arial, sans-serif;
+        align-items: center;
+        gap: 15px;
+        max-width: 450px;
+        border-left: 6px solid #1b5e20;
+        animation: slideIn 0.4s ease-out;
+    ">
+        <span style="font-size: 1.8rem; line-height: 1;">✅</span>
+        <div style="flex: 1;">
+            <strong style="display: block; margin-bottom: 4px; font-size: 1.1rem; letter-spacing: 0.5px;">Gửi yêu cầu thành công!</strong>
+            <span id="custom-alert-message" style="font-size: 0.95rem; line-height: 1.4; opacity: 0.95;"></span>
+        </div>
+    </div>
+
+    <div id="footer-shared"></div>
+    <script>
+    fetch('footer.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('footer-shared').innerHTML = data;
+        })
+        .catch(error => console.error('Lỗi khi tải file footer:', error));
+    </script>
+
+    <script>
+        // Hàm xử lý hiển thị thông báo xanh lá tự chế
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const alertBox = document.getElementById('custom-alert');
+            const alertMsg = document.getElementById('custom-alert-message');
+            
+            // Nội dung thông báo mới chi tiết hơn theo ý bạn
+            alertMsg.innerHTML = "Hệ thống của <strong>Ớt Đỏ Nướng</strong> đã tiếp nhận thông tin của bạn. Nhà hàng sẽ liên hệ qua số điện thoại để xác nhận lịch đặt bàn và chuẩn bị sẵn bếp nướng hồng cho bạn trong vòng 5 phút nhé!";
+            
+            // Kích hoạt hiển thị
+            alertBox.style.display = 'flex';
+            
+            // Tự động tắt sau 7 giây để khách kịp đọc hết chữ
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 7000);
+
+            event.target.reset(); // Xóa sạch form dữ liệu
+        }
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const total = cart.reduce((s, i) => s + i.quantity, 0);
+            const span = document.getElementById('cartCount');
+            if (span) span.innerText = `(${total})`;
+        }
+        updateCartCount();
+
+        const currentUser = localStorage.getItem('currentUser');
+        const authLink = document.getElementById('authLinkContact');
+        if (currentUser && authLink) {
+            const user = JSON.parse(currentUser);
+            authLink.innerHTML = `👤 ${user.name.split(' ').pop()}`;
+            authLink.href = 'login.html?mode=account';
+        } else if (authLink) {
+            authLink.innerHTML = '🔐 Đăng nhập';
+            authLink.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
